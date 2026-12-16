@@ -536,142 +536,10 @@
       </div>
     </section>
 
-    <!-- 四、雇主年度評語與確認簽名 -->
-    <section class="glass-card rounded-3xl p-5 sm:p-7">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white font-num font-black flex items-center justify-center shadow-sm">
-          四
-        </span>
-        <h2 class="text-lg sm:text-xl font-black text-slate-800">雇主年度評語與確認簽名</h2>
-      </div>
-
-      <!-- 雇主年度評語多行文字框 -->
-      <div class="mb-5">
-        <label class="block text-xs font-extrabold text-slate-600 mb-2">
-          <i class="fa-solid fa-pen-nib text-teal-600 mr-1"></i> 雇主年度評語（肯定優點、期許與具體改善事項）：
-        </label>
-        <textarea id="field_employerComment" rows="4"
-          placeholder="請填寫對看護工這一年來照護劉家奶奶的整體評價、肯定事項或需要加強改善的細節..."
-          class="w-full rounded-2xl border-2 border-slate-200/90 bg-white/90 p-4 text-sm sm:text-base text-slate-800 leading-relaxed focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-100 transition"></textarea>
-      </div>
-
-      <!-- 聲明確認框 -->
-      <div class="rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 p-4 mb-6 flex items-start sm:items-center gap-3">
-        <span class="w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-          <i class="fa-solid fa-check-double"></i>
-        </span>
-        <p class="font-extrabold text-emerald-950 text-sm sm:text-base">
-          本人已了解上述工作要求與評核結果，並願意配合改善及執行。
-        </p>
-      </div>
-
-      <!-- 三方電子手寫簽名板與日期 -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
-        <!-- 受評人簽名 -->
-        <div class="bg-white rounded-2xl border-2 border-dashed border-orange-300 p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-black text-orange-700">
-              <i class="fa-solid fa-signature mr-1"></i>受評人簽名（親手簽名）
-            </span>
-            <button type="button" onclick="openSignatureModal('caregiver')" class="no-print cursor-pointer text-xs font-bold px-2.5 py-1 rounded-lg bg-orange-100 text-orange-700 hover:bg-orange-200 transition">
-              <i class="fa-solid fa-pen mr-1"></i>點擊手寫
-            </button>
-          </div>
-          <div id="sigPreview_caregiver" onclick="openSignatureModal('caregiver')"
-            class="cursor-pointer h-28 rounded-xl bg-orange-50/50 border border-orange-100 flex items-center justify-center overflow-hidden relative group">
-            <span class="text-xs text-slate-400 font-medium group-hover:text-orange-500 transition">點擊開啟手寫簽名板</span>
-          </div>
-        </div>
-
-        <!-- 雇主／主要聯絡人簽名 -->
-        <div class="bg-white rounded-2xl border-2 border-dashed border-sky-300 p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-black text-sky-700">
-              <i class="fa-solid fa-signature mr-1"></i>雇主／主要聯絡人簽名
-            </span>
-            <button type="button" onclick="openSignatureModal('employer')" class="no-print cursor-pointer text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200 transition">
-              <i class="fa-solid fa-pen mr-1"></i>點擊手寫
-            </button>
-          </div>
-          <div id="sigPreview_employer" onclick="openSignatureModal('employer')"
-            class="cursor-pointer h-28 rounded-xl bg-sky-50/50 border border-sky-100 flex items-center justify-center overflow-hidden relative group">
-            <span class="text-xs text-slate-400 font-medium group-hover:text-sky-500 transition">點擊開啟手寫簽名板</span>
-          </div>
-        </div>
-
-        <!-- 仲介／翻譯人員簽名 -->
-        <div class="bg-white rounded-2xl border-2 border-dashed border-pink-300 p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-black text-pink-700">
-              <i class="fa-solid fa-signature mr-1"></i>仲介／翻譯人員簽名
-            </span>
-            <button type="button" onclick="openSignatureModal('agency')" class="no-print cursor-pointer text-xs font-bold px-2.5 py-1 rounded-lg bg-pink-100 text-pink-700 hover:bg-pink-200 transition">
-              <i class="fa-solid fa-pen mr-1"></i>點擊手寫
-            </button>
-          </div>
-          <div id="sigPreview_agency" onclick="openSignatureModal('agency')"
-            class="cursor-pointer h-28 rounded-xl bg-pink-50/50 border border-pink-100 flex items-center justify-center overflow-hidden relative group">
-            <span class="text-xs text-slate-400 font-medium group-hover:text-pink-500 transition">點擊開啟手寫簽名板</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 簽署日期 -->
-      <div class="flex flex-wrap items-center justify-end gap-3 bg-slate-50/90 rounded-2xl p-3.5 border border-slate-200/80">
-        <label class="text-sm font-extrabold text-slate-700">
-          <i class="fa-regular fa-calendar text-slate-500 mr-1.5"></i>簽署日期：
-        </label>
-        <input type="date" id="field_signDate"
-          class="px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400" />
-      </div>
-    </section>
-
-    <!-- 五、送出評核資料至 Google Sheets 試算表 -->
+    <!-- 四、送出評核資料至 Google Sheets 試算表 -->
     <section id="googleSheetsSection" class="glass-card rounded-3xl p-5 sm:p-7 border-2 border-emerald-300/90 no-print">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div class="flex items-center gap-3">
-          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-num font-black flex items-center justify-center shadow-md">
-            <i class="fa-solid fa-table text-lg"></i>
-          </span>
-          <div>
-            <h2 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
-              <span>送出資料至 Google Sheets 試算表</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">雲端同步</span>
-            </h2>
-            <p class="text-xs text-slate-500">目標分頁：<strong class="text-emerald-700">外籍看護工年度工作能力評核表</strong>（自動建立完整 42 欄表頭）</p>
-          </div>
-        </div>
-
-        <button type="button" onclick="toggleGasConfig()" class="cursor-pointer self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-100 hover:text-emerald-800 transition">
-          <i class="fa-solid fa-gear"></i>
-          <span id="gasToggleLabel">設定 Apps Script 網址</span>
-        </button>
-      </div>
-
-      <!-- Apps Script 部署網址設定面板 -->
-      <div id="gasConfigPanel" class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-4 mb-5 transition-all">
-        <label for="field_gasWebAppUrl" class="block text-xs font-extrabold text-emerald-900 mb-1.5">
-          <i class="fa-solid fa-link mr-1"></i> Google Apps Script 部署網址 (Web App URL)：
-        </label>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input type="url" id="field_gasWebAppUrl"
-            placeholder="請貼上 https://script.google.com/macros/s/....../exec"
-            oninput="saveGasUrlToStorage(this.value)"
-            class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 bg-white text-xs sm:text-sm font-mono text-slate-800 focus:outline-none focus:border-emerald-500" />
-          <button type="button" onclick="testGasUrlSaved()" class="cursor-pointer px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-700 transition shrink-0">
-            <i class="fa-solid fa-floppy-disk mr-1"></i>儲存網址
-          </button>
-        </div>
-        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-800">
-          <span>
-            <i class="fa-solid fa-circle-info mr-1"></i>網址會自動記憶在瀏覽器中；部署時請務必選擇「執行身分：<strong>我</strong>」、「誰可以存取：<strong>所有人</strong>」。
-          </span>
-          <a href="https://docs.google.com/spreadsheets/d/1NJhHN255w8Pz0Z1QhQHCePLFWPtIrXaq2n4YRJ2_eI4/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 font-extrabold underline hover:text-emerald-950">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>開啟目標 Google 試算表
-          </a>
-        </div>
-      </div>
+      <!-- 隱藏的 Apps Script 網址欄位（可在此 value 內直接填入預設部署網址，或自動讀取瀏覽器儲存紀錄） -->
+      <input type="hidden" id="field_gasWebAppUrl" value="" />
 
       <!-- 送出狀態結果提示框 -->
       <div id="submitStatusBanner" class="hidden rounded-2xl p-4 mb-5 border-2 transition-all"></div>
@@ -708,51 +576,6 @@
     </section>
 
   </main>
-
-  <!-- 手寫簽名板彈窗 (Modal) -->
-  <div id="signatureModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border-2 border-orange-200 animate-pop">
-      <div class="flex items-center justify-between mb-3">
-        <h3 id="sigModalTitle" class="text-lg font-black text-slate-800 flex items-center gap-2">
-          <i class="fa-solid fa-signature text-orange-500"></i>
-          <span>請在下方框內手寫簽名</span>
-        </h3>
-        <button type="button" onclick="closeSignatureModal()" class="cursor-pointer w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center transition">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <p class="text-xs text-slate-500 mb-3">支援滑鼠拖曳或手指觸控書寫，完成後請點擊「確認套用簽名」。</p>
-
-      <!-- Canvas 畫布區 -->
-      <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 overflow-hidden mb-4 touch-none">
-        <canvas id="signatureCanvas" class="w-full h-52 block cursor-crosshair"></canvas>
-      </div>
-
-      <!-- 也可以選擇改用打字輸入簽名 -->
-      <div class="flex items-center gap-2 mb-4">
-        <input type="text" id="typedSigInput" placeholder="或在此輸入文字直接產生簽名..."
-          class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
-        <button type="button" onclick="applyTypedSignature()" class="cursor-pointer px-3 py-2 rounded-xl bg-amber-100 text-amber-800 text-xs font-bold hover:bg-amber-200 transition shrink-0">
-          文字轉簽名
-        </button>
-      </div>
-
-      <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="clearCanvas()" class="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition">
-          <i class="fa-solid fa-eraser mr-1"></i>清除重寫
-        </button>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="closeSignatureModal()" class="cursor-pointer px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:bg-slate-50 transition">
-            取消
-          </button>
-          <button type="button" onclick="saveSignature()" class="cursor-pointer px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-pink-500 text-white text-sm font-bold shadow-md hover:opacity-95 transition">
-            <i class="fa-solid fa-check mr-1"></i>確認套用簽名
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- 自訂確認／訊息彈窗 (取代 alert/confirm) -->
   <div id="customDialog" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
@@ -863,12 +686,7 @@
       evalResult: "",
       needAgency: "",
       majorRisk: "",
-      renewalAdvice: "",
-      signatures: {
-        caregiver: "",
-        employer: "",
-        agency: ""
-      }
+      renewalAdvice: ""
     };
 
     // 初始化渲染10項查核表
@@ -1101,146 +919,6 @@
       }
     }
 
-    // ==================== 手寫簽名板功能 ====================
-    let currentSigRole = null;
-    let isDrawing = false;
-    let hasDrawn = false;
-    const canvas = document.getElementById('signatureCanvas');
-    const ctx = canvas.getContext('2d');
-
-    function openSignatureModal(role) {
-      currentSigRole = role;
-      const roleLabels = {
-        caregiver: "受評人簽名（請看護工親手簽名）",
-        employer: "雇主／主要聯絡人簽名",
-        agency: "仲介／翻譯人員簽名"
-      };
-      document.getElementById('sigModalTitle').innerHTML = `<i class="fa-solid fa-signature text-orange-500"></i><span>${roleLabels[role]}</span>`;
-      document.getElementById('typedSigInput').value = "";
-
-      const modal = document.getElementById('signatureModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      // 調整 Canvas 實際解析度符合顯示尺寸
-      requestAnimationFrame(() => {
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = rect.width * 2;
-        canvas.height = rect.height * 2;
-        ctx.scale(2, 2);
-        ctx.lineWidth = 3;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.strokeStyle = '#0F172A';
-        hasDrawn = false;
-      });
-    }
-
-    function closeSignatureModal() {
-      const modal = document.getElementById('signatureModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function clearCanvas() {
-      ctx.save();
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.restore();
-      hasDrawn = false;
-    }
-
-    function getCanvasCoords(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: clientX - rect.left,
-        y: clientY - rect.top
-      };
-    }
-
-    canvas.addEventListener('mousedown', (e) => {
-      isDrawing = true;
-      hasDrawn = true;
-      const { x, y } = getCanvasCoords(e);
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-    });
-
-    canvas.addEventListener('mousemove', (e) => {
-      if (!isDrawing) return;
-      const { x, y } = getCanvasCoords(e);
-      ctx.lineTo(x, y);
-      ctx.stroke();
-    });
-
-    window.addEventListener('mouseup', () => {
-      isDrawing = false;
-    });
-
-    canvas.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      isDrawing = true;
-      hasDrawn = true;
-      const { x, y } = getCanvasCoords(e);
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-    }, { passive: false });
-
-    canvas.addEventListener('touchmove', (e) => {
-      e.preventDefault();
-      if (!isDrawing) return;
-      const { x, y } = getCanvasCoords(e);
-      ctx.lineTo(x, y);
-      ctx.stroke();
-    }, { passive: false });
-
-    canvas.addEventListener('touchend', () => {
-      isDrawing = false;
-    });
-
-    function applyTypedSignature() {
-      const text = document.getElementById('typedSigInput').value.trim();
-      if (!text) return;
-      clearCanvas();
-      const rect = canvas.getBoundingClientRect();
-      ctx.save();
-      ctx.font = 'bold 34px "Noto Sans TC", cursive, sans-serif';
-      ctx.fillStyle = '#0F172A';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(text, rect.width / 2, rect.height / 2);
-      ctx.restore();
-      hasDrawn = true;
-    }
-
-    function saveSignature() {
-      if (!currentSigRole) return;
-      if (!hasDrawn) {
-        // 若未書寫則視為清除該欄簽名
-        state.signatures[currentSigRole] = "";
-        renderSignaturePreview(currentSigRole);
-        closeSignatureModal();
-        return;
-      }
-      const dataUrl = canvas.toDataURL('image/png');
-      state.signatures[currentSigRole] = dataUrl;
-      renderSignaturePreview(currentSigRole);
-      closeSignatureModal();
-      showToast('已成功套用電子簽名！');
-    }
-
-    function renderSignaturePreview(role) {
-      const box = document.getElementById(`sigPreview_${role}`);
-      const dataUrl = state.signatures[role];
-      if (dataUrl) {
-        box.innerHTML = `<img src="${dataUrl}" alt="簽名" class="max-h-full max-w-full object-contain" />`;
-      } else {
-        box.innerHTML = `<span class="text-xs text-slate-400 font-medium group-hover:text-orange-500 transition">點擊開啟手寫簽名板</span>`;
-      }
-    }
-
     // ==================== 匯出完整 HTML 檔案 (保留所有已填寫資料) ====================
     function downloadFilledHTML() {
       // 同步所有 input 與 textarea 的當前值至 DOM attribute，確保匯出的 HTML 完整保留填寫內容
@@ -1290,7 +968,7 @@
 
       if (type === 'reset') {
         title.textContent = '確定要重設整份評核表嗎？';
-        msg.textContent = '這將會清除所有已勾選的分數、評語與手寫簽名，並恢復為初始預設狀態。';
+        msg.textContent = '這將會清除所有已勾選的分數與欄位內容，並恢復為初始預設狀態。';
         actions.innerHTML = `
           <button type="button" onclick="closeCustomDialog()" class="cursor-pointer px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:bg-slate-50">
             取消
@@ -1318,7 +996,6 @@
       state.needAgency = "";
       state.majorRisk = "";
       state.renewalAdvice = "";
-      state.signatures = { caregiver: "", employer: "", agency: "" };
 
       document.getElementById('field_caregiverName').value = "伊塔(E1393526)";
       document.getElementById('field_nationality').value = "印尼";
@@ -1332,11 +1009,9 @@
       document.getElementById('field_majorRiskDetail').value = "";
       document.getElementById('field_rewardSuggestion').value = "";
       document.getElementById('field_improvementDeadline').value = "";
-      document.getElementById('field_employerComment').value = "";
 
       const today = new Date().toISOString().slice(0, 10);
       document.getElementById('field_evalDate').value = today;
-      document.getElementById('field_signDate').value = today;
 
       document.querySelectorAll('.eval-result-btn, .need-agency-btn, .major-risk-btn, .renewal-advice-btn').forEach(btn => {
         const icon = btn.querySelector('.check-icon');
@@ -1349,7 +1024,6 @@
         btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
       });
 
-      ['caregiver', 'employer', 'agency'].forEach(r => renderSignaturePreview(r));
       renderChecklist();
       updateScoreDashboard(false);
       closeCustomDialog();
@@ -1404,7 +1078,6 @@
           if (state.needAgency) selectOption('needAgency', state.needAgency, true);
           if (state.majorRisk) selectOption('majorRisk', state.majorRisk, true);
           if (state.renewalAdvice) selectOption('renewalAdvice', state.renewalAdvice, true);
-          ['caregiver', 'employer', 'agency'].forEach(r => renderSignaturePreview(r));
         } catch (e) {
           console.error('State restore error:', e);
         }
@@ -1412,9 +1085,7 @@
         // 預設填入今日日期
         const today = new Date().toISOString().slice(0, 10);
         const evalDateInput = document.getElementById('field_evalDate');
-        const signDateInput = document.getElementById('field_signDate');
         if (!evalDateInput.value) evalDateInput.value = today;
-        if (!signDateInput.value) signDateInput.value = today;
       }
 
       renderChecklist();
@@ -1429,11 +1100,6 @@
       }
     }
 
-    function toggleGasConfig() {
-      const panel = document.getElementById('gasConfigPanel');
-      panel.classList.toggle('hidden');
-    }
-
     function saveGasUrlToStorage(val) {
       const trimmed = val.trim();
       if (trimmed) {
@@ -1441,16 +1107,6 @@
       } else {
         localStorage.removeItem('caregiver_eval_gas_url');
       }
-    }
-
-    function testGasUrlSaved() {
-      const val = document.getElementById('field_gasWebAppUrl').value.trim();
-      if (!val) {
-        showToast('請先貼上 Google Apps Script 部署網址！');
-        return;
-      }
-      saveGasUrlToStorage(val);
-      showToast('已儲存 Google Apps Script 網址！');
     }
 
     function showSubmitBanner(type, title, detailHtml) {
@@ -1487,18 +1143,15 @@
       }
     }
 
-    // 收集完整 41 項業務資料欄位並送出至 Google Apps Script
+    // 收集完整業務資料欄位並送出至 Google Apps Script
     async function submitToGoogleSheets() {
       const gasUrl = document.getElementById('field_gasWebAppUrl').value.trim();
 
       if (!gasUrl || !gasUrl.startsWith('https://script.google.com/')) {
-        const panel = document.getElementById('gasConfigPanel');
-        panel.classList.remove('hidden');
-        document.getElementById('field_gasWebAppUrl').focus();
         showSubmitBanner(
           'error',
           '尚未設定有效的 Google Apps Script 部署網址',
-          '請先在上方輸入框貼上您的 Apps Script 網頁應用程式網址（開頭為 <code>https://script.google.com/macros/s/.../exec</code>），再點擊送出按鈕。'
+          '請在 HTML 程式碼中的 <code>&lt;input type="hidden" id="field_gasWebAppUrl" value="..." /&gt;</code> 填入您的 Apps Script 部署網址後再發布。'
         );
         return;
       }
@@ -1509,7 +1162,7 @@
       const completedCount = scoreValues.length;
       const totalScore = scoreValues.reduce((sum, val) => sum + val, 0);
 
-      // 組裝完整傳送資料物件 (對應試算表 42 欄表頭，第 1 欄填寫時間由 Apps Script 自動產生)
+      // 組裝完整傳送資料物件 (對應試算表表頭，第 1 欄填寫時間由 Apps Script 自動產生)
       const payload = {
         sheetName: "外籍看護工年度工作能力評核表",
         caregiverName: document.getElementById('field_caregiverName').value.trim(),
@@ -1556,12 +1209,12 @@
         rewardSuggestion: document.getElementById('field_rewardSuggestion').value.trim(),
         improvementDeadline: document.getElementById('field_improvementDeadline').value.trim(),
 
-        // 評語與簽名確認
-        employerComment: document.getElementById('field_employerComment').value.trim(),
-        caregiverSigned: state.signatures.caregiver ? "已親手簽名" : "未簽名",
-        employerSigned: state.signatures.employer ? "已簽名" : "未簽名",
-        agencySigned: state.signatures.agency ? "已簽名" : "未簽名",
-        signDate: document.getElementById('field_signDate').value.trim()
+        // 保留相容欄位（預設為空值）
+        employerComment: "",
+        caregiverSigned: "",
+        employerSigned: "",
+        agencySigned: "",
+        signDate: ""
       };
 
       const btn = document.getElementById('submitToSheetsBtn');
