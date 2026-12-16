@@ -1,1 +1,1626 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>外籍看護工年度工作能力評核查核表</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Nunito for playful rounded numerals -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Nunito"', 'sans-serif'],
+            num: ['"Nunito"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          animation: {
+            'float-slow': 'float 7s ease-in-out infinite',
+            'float-delayed': 'float 9s ease-in-out 2s infinite',
+            'pop': 'pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-14px) rotate(3deg)' },
+            },
+            pop: {
+              '0%': { transform: 'scale(0.85)' },
+              '60%': { transform: 'scale(1.08)' },
+              '100%': { transform: 'scale(1)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 活潑溫暖的多層次漸層背景 */
+    body {
+      background: linear-gradient(135deg, #FFEDD5 0%, #FCE7F3 30%, #E0F2FE 68%, #DCFCE7 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #1E293B;
+    }
+
+    /* 玻璃擬態卡片 */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 32px -6px rgba(249, 115, 22, 0.12), 0 4px 12px -2px rgba(14, 165, 233, 0.08);
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #FB923C, #F472B6);
+      border-radius: 9999px;
+    }
+
+    /* 評分按鈕微互動 */
+    .score-btn {
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .score-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+    .score-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* 列印專用優化樣式 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 11pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .glass-card {
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        box-shadow: none !important;
+        border: 1.5px solid #CBD5E1 !important;
+        margin-bottom: 14px !important;
+        break-inside: avoid;
+      }
+      .print-break-inside-auto {
+        break-inside: auto !important;
+      }
+      input, textarea {
+        border: none !important;
+        border-bottom: 1px solid #94A3B8 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        padding-left: 2px !important;
+        padding-right: 2px !important;
+      }
+      textarea {
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 6px !important;
+      }
+      .score-btn:not(.selected-score) {
+        opacity: 0.35 !important;
+        border: 1px solid #CBD5E1 !important;
+        background: #F8FAFC !important;
+        color: #64748B !important;
+      }
+      .selected-score {
+        border: 2px solid #0F172A !important;
+        font-weight: 900 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="pb-16 antialiased selection:bg-amber-200 selection:text-amber-900">
+
+  <!-- 背景裝飾漂浮光球 (列印時隱藏) -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10 no-print">
+    <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-gradient-to-br from-orange-300/40 to-pink-300/40 blur-3xl animate-float-slow"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-gradient-to-br from-sky-300/40 to-teal-300/40 blur-3xl animate-float-delayed"></div>
+    <div class="absolute -bottom-24 left-1/4 w-96 h-96 rounded-full bg-gradient-to-br from-amber-200/50 to-emerald-300/40 blur-3xl animate-float-slow"></div>
+  </div>
+
+  <!-- 頂部懸浮功能工具列 -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-orange-100 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-orange-500 via-pink-500 to-amber-400 text-white flex items-center justify-center shadow-md">
+          <i class="fa-solid fa-heart-pulse text-base"></i>
+        </span>
+        <div>
+          <span class="font-extrabold text-slate-800 text-sm sm:text-base tracking-tight block leading-tight">外籍看護工年度評核系統</span>
+          <span class="text-xs text-slate-500 hidden sm:inline">貼心守護 · 透明溝通 · 安心照護</span>
+        </div>
+      </div>
+
+      <!-- 即時迷你進度指示器 -->
+      <div class="hidden md:flex items-center gap-3 bg-orange-50/90 border border-orange-200/80 px-4 py-1.5 rounded-full">
+        <span class="text-xs font-bold text-orange-700">即時總分：</span>
+        <span id="navScoreBadge" class="font-num font-black text-base text-pink-600">0 / 50</span>
+        <span class="text-xs text-slate-400">|</span>
+        <span id="navProgressText" class="text-xs font-semibold text-slate-600">已完成 0/10 項</span>
+      </div>
+
+      <!-- 操作按鈕組 -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="scrollToSubmitSection()" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-orange-500 via-pink-500 to-rose-500 hover:opacity-95 shadow-sm hover:shadow transition active:scale-95">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>送出至試算表</span>
+        </button>
+        <button type="button" onclick="window.print()" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-600 hover:to-indigo-600 shadow-sm hover:shadow transition active:scale-95">
+          <i class="fa-solid fa-print"></i>
+          <span class="hidden sm:inline">列印 / 存PDF</span>
+        </button>
+        <button type="button" onclick="downloadFilledHTML()" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 shadow-sm hover:shadow transition active:scale-95">
+          <i class="fa-solid fa-file-arrow-down"></i>
+          <span class="hidden sm:inline">下載完整HTML</span>
+        </button>
+        <button type="button" onclick="openConfirmModal('reset')" title="重設表單" class="cursor-pointer inline-flex items-center justify-center w-9 h-9 rounded-xl text-slate-600 bg-slate-100 hover:bg-rose-100 hover:text-rose-600 transition active:scale-95">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="max-w-5xl mx-auto px-4 pt-6 sm:pt-8 space-y-7">
+
+    <!-- 標題與基本資料區塊 -->
+    <section class="glass-card rounded-3xl overflow-hidden">
+      <!-- 活力漸層頂部橫幅 -->
+      <div class="bg-gradient-to-r from-orange-500 via-pink-500 to-amber-400 p-6 sm:p-8 text-white relative overflow-hidden">
+        <div class="absolute right-4 -bottom-6 text-white/15 text-8xl pointer-events-none select-none">
+          <i class="fa-solid fa-hand-holding-heart"></i>
+        </div>
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 bg-white/25 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold mb-2.5">
+              <i class="fa-solid fa-sparkles text-amber-200"></i>
+              <span>年度照護品質檢視與雙向溝通表</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight drop-shadow-sm">
+              外籍看護工年度工作能力評核查核表
+            </h1>
+          </div>
+          <div class="bg-white/20 backdrop-blur-md rounded-2xl p-3.5 text-center border border-white/30 shrink-0">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-100">滿分標準</div>
+            <div class="font-num text-3xl font-black leading-none mt-1">50 <span class="text-sm font-bold">分</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 基本資料欄位網格 -->
+      <div class="p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-white/60">
+        <!-- 受評人姓名 -->
+        <div class="bg-orange-50/70 border border-orange-200/70 rounded-2xl p-3.5 transition focus-within:ring-2 focus-within:ring-orange-400 focus-within:bg-white">
+          <label class="flex items-center gap-1.5 text-xs font-bold text-orange-700 mb-1">
+            <i class="fa-solid fa-user-nurse"></i> 受評人姓名
+          </label>
+          <input type="text" id="field_caregiverName" value="伊塔(E1393526)" placeholder="請輸入姓名與護照/編號"
+            class="w-full bg-transparent font-bold text-slate-800 text-base focus:outline-none" />
+        </div>
+
+        <!-- 國籍 -->
+        <div class="bg-pink-50/70 border border-pink-200/70 rounded-2xl p-3.5 transition focus-within:ring-2 focus-within:ring-pink-400 focus-within:bg-white">
+          <label class="flex items-center gap-1.5 text-xs font-bold text-pink-700 mb-1">
+            <i class="fa-solid fa-earth-asia"></i> 國籍
+          </label>
+          <input type="text" id="field_nationality" value="印尼" placeholder="請輸入國籍"
+            class="w-full bg-transparent font-bold text-slate-800 text-base focus:outline-none" />
+        </div>
+
+        <!-- 評核期間 -->
+        <div class="bg-sky-50/70 border border-sky-200/70 rounded-2xl p-3.5 transition focus-within:ring-2 focus-within:ring-sky-400 focus-within:bg-white">
+          <label class="flex items-center gap-1.5 text-xs font-bold text-sky-700 mb-1">
+            <i class="fa-solid fa-calendar-range"></i> 評核期間（起～迄）
+          </label>
+          <div class="flex items-center gap-1.5">
+            <input type="text" id="field_evalPeriodStart" value="112年8月" placeholder="112年8月"
+              class="w-1/2 bg-white/80 px-2 py-0.5 rounded-lg border border-sky-200 font-bold text-slate-800 text-xs sm:text-sm focus:outline-none" />
+            <span class="text-xs font-bold text-sky-600">至</span>
+            <input type="text" id="field_evalPeriodEnd" value="115年7月" placeholder="115年7月"
+              class="w-1/2 bg-white/80 px-2 py-0.5 rounded-lg border border-sky-200 font-bold text-slate-800 text-xs sm:text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- 評核日期 -->
+        <div class="bg-amber-50/70 border border-amber-200/70 rounded-2xl p-3.5 transition focus-within:ring-2 focus-within:ring-amber-400 focus-within:bg-white">
+          <label class="flex items-center gap-1.5 text-xs font-bold text-amber-700 mb-1">
+            <i class="fa-solid fa-calendar-check"></i> 評核日期
+          </label>
+          <input type="date" id="field_evalDate"
+            class="w-full bg-transparent font-bold text-slate-800 text-sm sm:text-base focus:outline-none" />
+        </div>
+
+        <!-- 主要照護對象 -->
+        <div class="bg-emerald-50/70 border border-emerald-200/70 rounded-2xl p-3.5 transition focus-within:ring-2 focus-within:ring-emerald-400 focus-within:bg-white">
+          <label class="flex items-center gap-1.5 text-xs font-bold text-emerald-700 mb-1">
+            <i class="fa-solid fa-heart"></i> 主要照護對象
+          </label>
+          <input type="text" id="field_careRecipient" value="劉家奶奶" placeholder="請輸入主要照護對象"
+            class="w-full bg-transparent font-bold text-slate-800 text-base focus:outline-none" />
+        </div>
+
+        <!-- 主要聯絡人 -->
+        <div class="bg-indigo-50/70 border border-indigo-200/70 rounded-2xl p-3.5 transition focus-within:ring-2 focus-within:ring-indigo-400 focus-within:bg-white">
+          <label class="flex items-center gap-1.5 text-xs font-bold text-indigo-700 mb-1">
+            <i class="fa-solid fa-address-book"></i> 主要聯絡人
+          </label>
+          <input type="text" id="field_mainContact" placeholder="請輸入主要聯絡人"
+            class="w-full bg-transparent font-bold text-slate-800 text-base focus:outline-none" />
+        </div>
+
+        <!-- 評核人 -->
+        <div class="bg-purple-50/70 border border-purple-200/70 rounded-2xl p-3.5 transition focus-within:ring-2 focus-within:ring-purple-400 focus-within:bg-white">
+          <label class="flex items-center gap-1.5 text-xs font-bold text-purple-700 mb-1">
+            <i class="fa-solid fa-user-check"></i> 評核人
+          </label>
+          <input type="text" id="field_evaluator" placeholder="請輸入評核人姓名"
+            class="w-full bg-transparent font-bold text-slate-800 text-base focus:outline-none" />
+        </div>
+
+        <!-- 仲介／翻譯人員 -->
+        <div class="bg-rose-50/70 border border-rose-200/70 rounded-2xl p-3.5 transition focus-within:ring-2 focus-within:ring-rose-400 focus-within:bg-white">
+          <label class="flex items-center gap-1.5 text-xs font-bold text-rose-700 mb-1">
+            <i class="fa-solid fa-language"></i> 仲介／翻譯人員
+          </label>
+          <input type="text" id="field_agencyTranslator" placeholder="請輸入仲介／翻譯人員"
+            class="w-full bg-transparent font-bold text-slate-800 text-base focus:outline-none" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 一、評分等級說明 -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white font-num font-black flex items-center justify-center shadow-sm">
+          一
+        </span>
+        <h2 class="text-lg sm:text-xl font-black text-slate-800">評分等級說明</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="rounded-2xl p-3.5 bg-emerald-50/90 border border-emerald-200">
+          <div class="font-black text-emerald-700 text-sm mb-1">5分｜非常完整</div>
+          <p class="text-xs text-slate-600 leading-relaxed">值得嘉獎，能主動、穩定、確實完成，表現超出基本要求。</p>
+        </div>
+        <div class="rounded-2xl p-3.5 bg-sky-50/90 border border-sky-200">
+          <div class="font-black text-sky-700 text-sm mb-1">4分｜優良</div>
+          <p class="text-xs text-slate-600 leading-relaxed">大多數時間能正確完成，偶有提醒即可改善。</p>
+        </div>
+        <div class="rounded-2xl p-3.5 bg-amber-50/90 border border-amber-200">
+          <div class="font-black text-amber-700 text-sm mb-1">3分｜普通</div>
+          <p class="text-xs text-slate-600 leading-relaxed">能完成基本要求，但仍需定期提醒與追蹤。</p>
+        </div>
+        <div class="rounded-2xl p-3.5 bg-orange-50/90 border border-orange-200">
+          <div class="font-black text-orange-700 text-sm mb-1">2分｜需再改進</div>
+          <p class="text-xs text-slate-600 leading-relaxed">經常未確實執行，需明確指導與改善期限。</p>
+        </div>
+        <div class="rounded-2xl p-3.5 bg-rose-50/90 border border-rose-200">
+          <div class="font-black text-rose-700 text-sm mb-1">1分｜無法接受</div>
+          <p class="text-xs text-slate-600 leading-relaxed">未遵守基本照護要求，可能影響安全、健康或衛生。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二、年度工作能力評核查核表 -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7 print-break-inside-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-orange-500 to-pink-500 text-white font-num font-black flex items-center justify-center shadow-sm">
+            二
+          </span>
+          <h2 class="text-lg sm:text-xl font-black text-slate-800">年度工作能力評核查核表（10 項核心指標）</h2>
+        </div>
+
+        <!-- 快捷輔助按鈕 (列印隱藏) -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button type="button" onclick="quickFillScores(5)" class="cursor-pointer text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition">
+            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>全填 5 分
+          </button>
+          <button type="button" onclick="quickFillScores(4)" class="cursor-pointer text-xs font-bold px-3 py-1.5 rounded-xl bg-sky-100 text-sky-700 hover:bg-sky-200 transition">
+            全填 4 分
+          </button>
+          <button type="button" onclick="clearAllScores()" class="cursor-pointer text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+            清除評分
+          </button>
+        </div>
+      </div>
+
+      <!-- 10項查核卡片列表 -->
+      <div id="checklistContainer" class="space-y-4">
+        <!-- 由 JavaScript 動態渲染 10 筆完整資料 -->
+      </div>
+    </section>
+
+    <!-- 三、總分與評核結果 (即時計算＋視覺化儀表板) -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-500 text-white font-num font-black flex items-center justify-center shadow-sm">
+          三
+        </span>
+        <h2 class="text-lg sm:text-xl font-black text-slate-800">總分與評核結果</h2>
+      </div>
+
+      <!-- 動態總分儀表板卡片 -->
+      <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-amber-50 via-orange-50 to-pink-50 border-2 border-orange-200/90 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-extrabold text-slate-600">目前累計總分：</span>
+              <span id="completedCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-orange-600 border border-orange-200">
+                已完成 0 / 10 項
+              </span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="totalScoreDisplay" class="font-num text-5xl sm:text-6xl font-black bg-gradient-to-r from-orange-500 via-pink-500 to-rose-500 bg-clip-text text-transparent">
+                0
+              </span>
+              <span class="font-num text-xl font-extrabold text-slate-500">分 ／ 50 分</span>
+            </div>
+          </div>
+
+          <!-- 動態等級建議提示卡 -->
+          <div id="scoreFeedbackBox" class="bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3 border border-orange-200/80 max-w-md">
+            <div class="text-xs font-bold text-slate-400 mb-0.5">系統即時評估提示</div>
+            <div id="scoreFeedbackTitle" class="text-base font-black text-slate-700">尚未完成評分項目</div>
+            <div id="scoreFeedbackDesc" class="text-xs text-slate-500 mt-0.5">請在上方逐一為 10 項照護工作點選分數。</div>
+          </div>
+        </div>
+
+        <!-- 彩虹進度條 -->
+        <div class="w-full h-4 bg-white rounded-full overflow-hidden p-0.5 border border-orange-200/80 shadow-inner">
+          <div id="scoreProgressBar" class="h-full rounded-full transition-all duration-500 ease-out bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-500" style="width: 0%"></div>
+        </div>
+        <div class="flex justify-between text-[11px] font-num font-bold text-slate-400 mt-1.5 px-1">
+          <span>0分</span>
+          <span>20分 (需改善)</span>
+          <span>30分 (尚可)</span>
+          <span>40分 (良好)</span>
+          <span>50分 (非常優良)</span>
+        </div>
+      </div>
+
+      <!-- 評核結果勾選與欄位 -->
+      <div class="space-y-5">
+        <!-- 評核結果單選組 -->
+        <div class="bg-white/75 rounded-2xl p-4 border border-slate-200/80">
+          <label class="block text-sm font-extrabold text-slate-700 mb-2.5">
+            <i class="fa-solid fa-award text-amber-500 mr-1.5"></i>評核結果（系統會依總分自動推薦，亦可手動調整）：
+          </label>
+          <div id="evalResultGroup" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <button type="button" data-result="非常優良" onclick="selectOption('evalResult', '非常優良')"
+              class="eval-result-btn cursor-pointer py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-700 flex items-center justify-center gap-1.5 transition hover:border-emerald-400">
+              <i class="fa-regular fa-square check-icon"></i>
+              <span>非常優良</span>
+            </button>
+            <button type="button" data-result="良好" onclick="selectOption('evalResult', '良好')"
+              class="eval-result-btn cursor-pointer py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-700 flex items-center justify-center gap-1.5 transition hover:border-sky-400">
+              <i class="fa-regular fa-square check-icon"></i>
+              <span>良好</span>
+            </button>
+            <button type="button" data-result="尚可" onclick="selectOption('evalResult', '尚可')"
+              class="eval-result-btn cursor-pointer py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-700 flex items-center justify-center gap-1.5 transition hover:border-amber-400">
+              <i class="fa-regular fa-square check-icon"></i>
+              <span>尚可</span>
+            </button>
+            <button type="button" data-result="需改善" onclick="selectOption('evalResult', '需改善')"
+              class="eval-result-btn cursor-pointer py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-700 flex items-center justify-center gap-1.5 transition hover:border-orange-400">
+              <i class="fa-regular fa-square check-icon"></i>
+              <span>需改善</span>
+            </button>
+            <button type="button" data-result="無法接受" onclick="selectOption('evalResult', '無法接受')"
+              class="eval-result-btn cursor-pointer py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-700 flex items-center justify-center gap-1.5 transition hover:border-rose-400">
+              <i class="fa-regular fa-square check-icon"></i>
+              <span>無法接受</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 追蹤與仲介協助、重大風險事件 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 下次追蹤日期 -->
+          <div class="bg-white/75 rounded-2xl p-4 border border-slate-200/80">
+            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">
+              <i class="fa-solid fa-calendar-day text-sky-500 mr-1"></i> 下次追蹤日期
+            </label>
+            <input type="date" id="field_nextFollowUpDate"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-bold text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400" />
+          </div>
+
+          <!-- 是否需仲介協助 -->
+          <div class="bg-white/75 rounded-2xl p-4 border border-slate-200/80">
+            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">
+              <i class="fa-solid fa-handshake-angle text-pink-500 mr-1"></i> 是否需仲介協助
+            </label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-agency="是" onclick="selectOption('needAgency', '是')"
+                class="need-agency-btn cursor-pointer py-2 px-3 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-700 flex items-center justify-center gap-1.5 transition">
+                <i class="fa-regular fa-square check-icon"></i>
+                <span>是</span>
+              </button>
+              <button type="button" data-agency="否" onclick="selectOption('needAgency', '否')"
+                class="need-agency-btn cursor-pointer py-2 px-3 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-700 flex items-center justify-center gap-1.5 transition">
+                <i class="fa-regular fa-square check-icon"></i>
+                <span>否</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 重大風險事件 -->
+        <div class="bg-white/75 rounded-2xl p-4 border border-slate-200/80">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <label class="text-sm font-extrabold text-slate-700 shrink-0">
+              <i class="fa-solid fa-shield-halved text-rose-500 mr-1.5"></i>重大風險事件：
+            </label>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-risk="無" onclick="selectOption('majorRisk', '無')"
+                class="major-risk-btn cursor-pointer py-1.5 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-700 flex items-center gap-1.5 transition">
+                <i class="fa-regular fa-square check-icon"></i>
+                <span>無</span>
+              </button>
+              <button type="button" data-risk="有" onclick="selectOption('majorRisk', '有')"
+                class="major-risk-btn cursor-pointer py-1.5 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-700 flex items-center gap-1.5 transition">
+                <i class="fa-regular fa-square check-icon"></i>
+                <span>有</span>
+              </button>
+            </div>
+            <input type="text" id="field_majorRiskDetail" placeholder="若有重大風險事件，請在此具體說明事件經過..."
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-400" />
+          </div>
+        </div>
+
+        <!-- 是否續聘建議 -->
+        <div class="bg-white/75 rounded-2xl p-4 border border-slate-200/80">
+          <label class="block text-sm font-extrabold text-slate-700 mb-2.5">
+            <i class="fa-solid fa-file-signature text-indigo-500 mr-1.5"></i>是否續聘建議：
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" data-renewal="建議續聘" onclick="selectOption('renewalAdvice', '建議續聘')"
+              class="renewal-advice-btn cursor-pointer py-2.5 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-700 flex items-center justify-center gap-2 transition hover:border-emerald-400">
+              <i class="fa-regular fa-square check-icon"></i>
+              <span>建議續聘</span>
+            </button>
+            <button type="button" data-renewal="觀察後再評估" onclick="selectOption('renewalAdvice', '觀察後再評估')"
+              class="renewal-advice-btn cursor-pointer py-2.5 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-700 flex items-center justify-center gap-2 transition hover:border-amber-400">
+              <i class="fa-regular fa-square check-icon"></i>
+              <span>觀察後再評估</span>
+            </button>
+            <button type="button" data-renewal="不建議續聘" onclick="selectOption('renewalAdvice', '不建議續聘')"
+              class="renewal-advice-btn cursor-pointer py-2.5 px-4 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-700 flex items-center justify-center gap-2 transition hover:border-rose-400">
+              <i class="fa-regular fa-square check-icon"></i>
+              <span>不建議續聘</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 獎勵／嘉獎建議 與 改善期限 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="md:col-span-2 bg-white/75 rounded-2xl p-4 border border-slate-200/80">
+            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">
+              <i class="fa-solid fa-gift text-amber-500 mr-1"></i> 獎勵／嘉獎建議
+            </label>
+            <input type="text" id="field_rewardSuggestion" placeholder="例如：表現優異，頒發年度績優獎金或加薪鼓勵..."
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+          </div>
+          <div class="bg-white/75 rounded-2xl p-4 border border-slate-200/80">
+            <label class="block text-xs font-extrabold text-slate-600 mb-1.5">
+              <i class="fa-solid fa-hourglass-half text-orange-500 mr-1"></i> 改善期限
+            </label>
+            <input type="date" id="field_improvementDeadline"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-bold text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四、雇主年度評語與確認簽名 -->
+    <section class="glass-card rounded-3xl p-5 sm:p-7">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white font-num font-black flex items-center justify-center shadow-sm">
+          四
+        </span>
+        <h2 class="text-lg sm:text-xl font-black text-slate-800">雇主年度評語與確認簽名</h2>
+      </div>
+
+      <!-- 雇主年度評語多行文字框 -->
+      <div class="mb-5">
+        <label class="block text-xs font-extrabold text-slate-600 mb-2">
+          <i class="fa-solid fa-pen-nib text-teal-600 mr-1"></i> 雇主年度評語（肯定優點、期許與具體改善事項）：
+        </label>
+        <textarea id="field_employerComment" rows="4"
+          placeholder="請填寫對看護工這一年來照護劉家奶奶的整體評價、肯定事項或需要加強改善的細節..."
+          class="w-full rounded-2xl border-2 border-slate-200/90 bg-white/90 p-4 text-sm sm:text-base text-slate-800 leading-relaxed focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-100 transition"></textarea>
+      </div>
+
+      <!-- 聲明確認框 -->
+      <div class="rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 p-4 mb-6 flex items-start sm:items-center gap-3">
+        <span class="w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+          <i class="fa-solid fa-check-double"></i>
+        </span>
+        <p class="font-extrabold text-emerald-950 text-sm sm:text-base">
+          本人已了解上述工作要求與評核結果，並願意配合改善及執行。
+        </p>
+      </div>
+
+      <!-- 三方電子手寫簽名板與日期 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+        <!-- 受評人簽名 -->
+        <div class="bg-white rounded-2xl border-2 border-dashed border-orange-300 p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black text-orange-700">
+              <i class="fa-solid fa-signature mr-1"></i>受評人簽名（親手簽名）
+            </span>
+            <button type="button" onclick="openSignatureModal('caregiver')" class="no-print cursor-pointer text-xs font-bold px-2.5 py-1 rounded-lg bg-orange-100 text-orange-700 hover:bg-orange-200 transition">
+              <i class="fa-solid fa-pen mr-1"></i>點擊手寫
+            </button>
+          </div>
+          <div id="sigPreview_caregiver" onclick="openSignatureModal('caregiver')"
+            class="cursor-pointer h-28 rounded-xl bg-orange-50/50 border border-orange-100 flex items-center justify-center overflow-hidden relative group">
+            <span class="text-xs text-slate-400 font-medium group-hover:text-orange-500 transition">點擊開啟手寫簽名板</span>
+          </div>
+        </div>
+
+        <!-- 雇主／主要聯絡人簽名 -->
+        <div class="bg-white rounded-2xl border-2 border-dashed border-sky-300 p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black text-sky-700">
+              <i class="fa-solid fa-signature mr-1"></i>雇主／主要聯絡人簽名
+            </span>
+            <button type="button" onclick="openSignatureModal('employer')" class="no-print cursor-pointer text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200 transition">
+              <i class="fa-solid fa-pen mr-1"></i>點擊手寫
+            </button>
+          </div>
+          <div id="sigPreview_employer" onclick="openSignatureModal('employer')"
+            class="cursor-pointer h-28 rounded-xl bg-sky-50/50 border border-sky-100 flex items-center justify-center overflow-hidden relative group">
+            <span class="text-xs text-slate-400 font-medium group-hover:text-sky-500 transition">點擊開啟手寫簽名板</span>
+          </div>
+        </div>
+
+        <!-- 仲介／翻譯人員簽名 -->
+        <div class="bg-white rounded-2xl border-2 border-dashed border-pink-300 p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black text-pink-700">
+              <i class="fa-solid fa-signature mr-1"></i>仲介／翻譯人員簽名
+            </span>
+            <button type="button" onclick="openSignatureModal('agency')" class="no-print cursor-pointer text-xs font-bold px-2.5 py-1 rounded-lg bg-pink-100 text-pink-700 hover:bg-pink-200 transition">
+              <i class="fa-solid fa-pen mr-1"></i>點擊手寫
+            </button>
+          </div>
+          <div id="sigPreview_agency" onclick="openSignatureModal('agency')"
+            class="cursor-pointer h-28 rounded-xl bg-pink-50/50 border border-pink-100 flex items-center justify-center overflow-hidden relative group">
+            <span class="text-xs text-slate-400 font-medium group-hover:text-pink-500 transition">點擊開啟手寫簽名板</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 簽署日期 -->
+      <div class="flex flex-wrap items-center justify-end gap-3 bg-slate-50/90 rounded-2xl p-3.5 border border-slate-200/80">
+        <label class="text-sm font-extrabold text-slate-700">
+          <i class="fa-regular fa-calendar text-slate-500 mr-1.5"></i>簽署日期：
+        </label>
+        <input type="date" id="field_signDate"
+          class="px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400" />
+      </div>
+    </section>
+
+    <!-- 五、送出評核資料至 Google Sheets 試算表 -->
+    <section id="googleSheetsSection" class="glass-card rounded-3xl p-5 sm:p-7 border-2 border-emerald-300/90 no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-num font-black flex items-center justify-center shadow-md">
+            <i class="fa-solid fa-table text-lg"></i>
+          </span>
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+              <span>送出資料至 Google Sheets 試算表</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">雲端同步</span>
+            </h2>
+            <p class="text-xs text-slate-500">目標分頁：<strong class="text-emerald-700">外籍看護工年度工作能力評核表</strong>（自動建立完整 42 欄表頭）</p>
+          </div>
+        </div>
+
+        <button type="button" onclick="toggleGasConfig()" class="cursor-pointer self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-emerald-100 hover:text-emerald-800 transition">
+          <i class="fa-solid fa-gear"></i>
+          <span id="gasToggleLabel">設定 Apps Script 網址</span>
+        </button>
+      </div>
+
+      <!-- Apps Script 部署網址設定面板 -->
+      <div id="gasConfigPanel" class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-4 mb-5 transition-all">
+        <label for="field_gasWebAppUrl" class="block text-xs font-extrabold text-emerald-900 mb-1.5">
+          <i class="fa-solid fa-link mr-1"></i> Google Apps Script 部署網址 (Web App URL)：
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="url" id="field_gasWebAppUrl"
+            placeholder="請貼上 https://script.google.com/macros/s/....../exec"
+            oninput="saveGasUrlToStorage(this.value)"
+            class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 bg-white text-xs sm:text-sm font-mono text-slate-800 focus:outline-none focus:border-emerald-500" />
+          <button type="button" onclick="testGasUrlSaved()" class="cursor-pointer px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold hover:bg-emerald-700 transition shrink-0">
+            <i class="fa-solid fa-floppy-disk mr-1"></i>儲存網址
+          </button>
+        </div>
+        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-800">
+          <span>
+            <i class="fa-solid fa-circle-info mr-1"></i>網址會自動記憶在瀏覽器中；部署時請務必選擇「執行身分：<strong>我</strong>」、「誰可以存取：<strong>所有人</strong>」。
+          </span>
+          <a href="https://docs.google.com/spreadsheets/d/1NJhHN255w8Pz0Z1QhQHCePLFWPtIrXaq2n4YRJ2_eI4/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 font-extrabold underline hover:text-emerald-950">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>開啟目標 Google 試算表
+          </a>
+        </div>
+      </div>
+
+      <!-- 送出狀態結果提示框 -->
+      <div id="submitStatusBanner" class="hidden rounded-2xl p-4 mb-5 border-2 transition-all"></div>
+
+      <!-- 主要送出行動按鈕 -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button type="button" id="submitToSheetsBtn" onclick="submitToGoogleSheets()"
+          class="cursor-pointer w-full sm:w-auto px-8 py-4 rounded-2xl text-base sm:text-lg font-black text-white bg-gradient-to-r from-orange-500 via-pink-500 to-rose-500 hover:from-orange-600 hover:via-pink-600 hover:to-rose-600 shadow-lg shadow-pink-500/25 hover:shadow-xl transition transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2.5">
+          <i id="submitBtnIcon" class="fa-solid fa-paper-plane"></i>
+          <span id="submitBtnText">🚀 送出評核資料至 Google Sheets</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 給雇主與仲介的溝通建議溫馨提示卡 -->
+    <section class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 text-white shadow-lg relative overflow-hidden">
+      <div class="absolute -right-6 -bottom-6 text-white/15 text-8xl pointer-events-none">
+        <i class="fa-solid fa-comments"></i>
+      </div>
+      <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center text-2xl shrink-0 border border-white/30">
+          <i class="fa-solid fa-lightbulb text-amber-100"></i>
+        </div>
+        <div>
+          <h3 class="text-base sm:text-lg font-black tracking-wide mb-1 flex items-center gap-2">
+            <span>給雇主與仲介的溝通建議</span>
+            <span class="text-[11px] bg-white/25 px-2.5 py-0.5 rounded-full font-bold">重要提醒</span>
+          </h3>
+          <p class="text-sm sm:text-base font-medium leading-relaxed text-white/95">
+            「我們希望繼續合作，但這10點是奶奶照護的基本底線。請仲介務必協助翻譯成外籍看護工的母語，逐條說明確認，並請看護工親手簽名，表示已理解並願意確實執行。」
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 手寫簽名板彈窗 (Modal) -->
+  <div id="signatureModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border-2 border-orange-200 animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="sigModalTitle" class="text-lg font-black text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-signature text-orange-500"></i>
+          <span>請在下方框內手寫簽名</span>
+        </h3>
+        <button type="button" onclick="closeSignatureModal()" class="cursor-pointer w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-500 mb-3">支援滑鼠拖曳或手指觸控書寫，完成後請點擊「確認套用簽名」。</p>
+
+      <!-- Canvas 畫布區 -->
+      <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 overflow-hidden mb-4 touch-none">
+        <canvas id="signatureCanvas" class="w-full h-52 block cursor-crosshair"></canvas>
+      </div>
+
+      <!-- 也可以選擇改用打字輸入簽名 -->
+      <div class="flex items-center gap-2 mb-4">
+        <input type="text" id="typedSigInput" placeholder="或在此輸入文字直接產生簽名..."
+          class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+        <button type="button" onclick="applyTypedSignature()" class="cursor-pointer px-3 py-2 rounded-xl bg-amber-100 text-amber-800 text-xs font-bold hover:bg-amber-200 transition shrink-0">
+          文字轉簽名
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" onclick="clearCanvas()" class="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition">
+          <i class="fa-solid fa-eraser mr-1"></i>清除重寫
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeSignatureModal()" class="cursor-pointer px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:bg-slate-50 transition">
+            取消
+          </button>
+          <button type="button" onclick="saveSignature()" class="cursor-pointer px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-pink-500 text-white text-sm font-bold shadow-md hover:opacity-95 transition">
+            <i class="fa-solid fa-check mr-1"></i>確認套用簽名
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 自訂確認／訊息彈窗 (取代 alert/confirm) -->
+  <div id="customDialog" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-orange-200 text-center animate-pop">
+      <div id="dialogIcon" class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-500 mx-auto flex items-center justify-center text-2xl mb-3">
+        <i class="fa-solid fa-circle-question"></i>
+      </div>
+      <h4 id="dialogTitle" class="text-lg font-black text-slate-800 mb-1.5">提示訊息</h4>
+      <p id="dialogMessage" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
+      <div id="dialogActions" class="flex items-center justify-center gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Toast 輕提示 -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900/90 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-bold backdrop-blur-md no-print">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMessage">操作成功</span>
+  </div>
+
+  <script>
+    // 10項核心評核資料定義 (完整還原附件內容並搭配活潑圖示與色彩)
+    const CHECKLIST_ITEMS = [
+      {
+        id: 1,
+        title: "全程安全陪伴",
+        icon: "fa-person-walking-with-cane",
+        badgeColor: "from-orange-500 to-amber-500",
+        requirement: "在公園、教室或公共場所，需全程陪伴奶奶，視線不可離開。嚴禁因買飯、滑手機、聊天或處理私人事務而擅離職守。"
+      },
+      {
+        id: 2,
+        title: "落實身體清潔",
+        icon: "fa-shower",
+        badgeColor: "from-sky-500 to-cyan-500",
+        requirement: "更換尿褲時需確實清潔皮膚與會陰部；洗澡時需細心刷洗，保持身體乾淨、清爽、無異味，並注意皮膚是否紅腫、破皮。"
+      },
+      {
+        id: 3,
+        title: "廁所徹底除臭",
+        icon: "fa-pump-soap",
+        badgeColor: "from-teal-500 to-emerald-500",
+        requirement: "每週至少一次深度刷洗廁所地板、牆壁、馬桶周邊與排水處，避免尿騷味殘留，維持家中衛生。"
+      },
+      {
+        id: 4,
+        title: "髒汙被褥全洗",
+        icon: "fa-bed",
+        badgeColor: "from-indigo-500 to-blue-500",
+        requirement: "若被子、床單、保潔墊或床墊套沾到尿液，必須整件清洗或依指示處理，不可只用濕布擦拭表面。"
+      },
+      {
+        id: 5,
+        title: "廚房水槽清空",
+        icon: "fa-kitchen-set",
+        badgeColor: "from-amber-500 to-yellow-500",
+        requirement: "每天睡前需將水槽內碗盤洗淨、廚餘清空，並保持廚房桌面、瓦斯爐周邊與地板乾淨。"
+      },
+      {
+        id: 6,
+        title: "精準服藥飲水",
+        icon: "fa-pills",
+        badgeColor: "from-pink-500 to-rose-500",
+        requirement: "依照時間提醒奶奶服藥，主動提供足夠溫開水，並記錄奶奶進食、喝水與服藥狀況；若拒食、拒水或漏服藥，需立即回報。"
+      },
+      {
+        id: 7,
+        title: "每日散步活動",
+        icon: "fa-sun",
+        badgeColor: "from-yellow-500 to-orange-500",
+        requirement: "每天依奶奶身體狀況，定時陪同外出散步、曬太陽或進行復健運動，以維持活動力與生活品質。"
+      },
+      {
+        id: 8,
+        title: "溝通誠實不敷衍",
+        icon: "fa-comments",
+        badgeColor: "from-violet-500 to-purple-500",
+        requirement: "遇到雇主或家人指導時，需確認自己是否理解，必要時可重複說明確認；不可只回答「我知道」但實際未執行。"
+      },
+      {
+        id: 9,
+        title: "異常即時回報",
+        icon: "fa-bell",
+        badgeColor: "from-rose-500 to-red-500",
+        requirement: "若奶奶跌倒、情緒異常、食慾變差、發燒、疼痛、嗜睡、身體不適或健康狀況改變，必須立即通知主要聯絡人，不得隱瞞或延遲回報。"
+      },
+      {
+        id: 10,
+        title: "聽從統一窗口",
+        icon: "fa-bullseye",
+        badgeColor: "from-emerald-500 to-green-600",
+        requirement: "優先執行「主要聯絡人」交代的工作重點，避免因多位家人指令不同造成混亂，確保全家照護要求一致。"
+      }
+    ];
+
+    // 評分按鈕樣式定義
+    const SCORE_CONFIG = [
+      { score: 5, label: "5 非常完整", activeClass: "selected-score bg-gradient-to-r from-emerald-500 to-teal-500 text-white border-emerald-600 shadow-md shadow-emerald-200" },
+      { score: 4, label: "4 優良",     activeClass: "selected-score bg-gradient-to-r from-sky-500 to-blue-500 text-white border-sky-600 shadow-md shadow-sky-200" },
+      { score: 3, label: "3 普通",     activeClass: "selected-score bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-900 border-amber-500 shadow-md shadow-amber-200" },
+      { score: 2, label: "2 需再改進", activeClass: "selected-score bg-gradient-to-r from-orange-500 to-amber-600 text-white border-orange-600 shadow-md shadow-orange-200" },
+      { score: 1, label: "1 無法接受", activeClass: "selected-score bg-gradient-to-r from-rose-600 to-red-600 text-white border-rose-700 shadow-md shadow-rose-200" }
+    ];
+
+    // 應用程式狀態
+    const state = {
+      scores: {},       // { 1: 5, 2: 4, ... }
+      notes: {},        // { 1: "...", ... }
+      evalResult: "",
+      needAgency: "",
+      majorRisk: "",
+      renewalAdvice: "",
+      signatures: {
+        caregiver: "",
+        employer: "",
+        agency: ""
+      }
+    };
+
+    // 初始化渲染10項查核表
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const selectedScore = state.scores[item.id] || null;
+        const noteVal = state.notes[item.id] || "";
+
+        const buttonsHtml = SCORE_CONFIG.map(sc => {
+          const isSelected = selectedScore === sc.score;
+          const baseClasses = "score-btn cursor-pointer py-2 px-2.5 rounded-xl border-2 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1 select-none";
+          const stateClasses = isSelected
+            ? sc.activeClass
+            : "bg-white border-slate-200 text-slate-600 hover:border-orange-300 hover:bg-orange-50/50";
+
+          return `
+            <button type="button"
+              onclick="setScore(${item.id}, ${sc.score})"
+              class="${baseClasses} ${stateClasses}">
+              <i class="${isSelected ? 'fa-solid fa-square-check' : 'fa-regular fa-square'}"></i>
+              <span>${sc.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div id="itemCard_${item.id}" class="rounded-2xl p-4 sm:p-5 bg-white/90 border-2 ${selectedScore ? 'border-orange-200 shadow-sm' : 'border-slate-200/80'} transition-all">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+              <!-- 左側：項次、圖示與工作要求 -->
+              <div class="flex items-start gap-3.5 lg:w-5/12">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${item.badgeColor} text-white flex flex-col items-center justify-center shrink-0 shadow-sm">
+                  <span class="font-num text-[10px] font-black leading-none opacity-90">#${item.id}</span>
+                  <i class="fa-solid ${item.icon} text-base mt-0.5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base sm:text-lg font-black text-slate-800 flex items-center gap-2">
+                    <span>${item.id}. ${item.title}</span>
+                    ${selectedScore ? `<span class="font-num text-xs px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-black">${selectedScore} 分</span>` : ''}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">
+                    ${item.requirement}
+                  </p>
+                </div>
+              </div>
+
+              <!-- 右側：5~1分按鈕與備註輸入框 -->
+              <div class="lg:w-7/12 flex flex-col gap-2.5">
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                  ${buttonsHtml}
+                </div>
+                <div class="flex items-center gap-2 bg-slate-50/90 rounded-xl px-3 py-1.5 border border-slate-200/80 focus-within:bg-white focus-within:border-orange-400 transition">
+                  <i class="fa-regular fa-comment-dots text-slate-400 text-xs"></i>
+                  <input type="text"
+                    value="${escapeHtml(noteVal)}"
+                    oninput="updateNote(${item.id}, this.value)"
+                    placeholder="備註／具體事例（選填）..."
+                    class="w-full bg-transparent text-xs sm:text-sm text-slate-700 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 設定單項分數
+    function setScore(itemId, score) {
+      if (state.scores[itemId] === score) {
+        delete state.scores[itemId]; // 再次點擊可取消選擇
+      } else {
+        state.scores[itemId] = score;
+      }
+      renderChecklist();
+      updateScoreDashboard(true);
+    }
+
+    // 更新單項備註
+    function updateNote(itemId, val) {
+      state.notes[itemId] = val;
+    }
+
+    // 一鍵全填分數
+    function quickFillScores(score) {
+      CHECKLIST_ITEMS.forEach(item => {
+        state.scores[item.id] = score;
+      });
+      renderChecklist();
+      updateScoreDashboard(true);
+      showToast(`已將全部 10 項設為 ${score} 分！`);
+    }
+
+    // 清除所有評分
+    function clearAllScores() {
+      state.scores = {};
+      renderChecklist();
+      updateScoreDashboard(true);
+      showToast('已清除所有項目的評分');
+    }
+
+    // 更新總分儀表板與自動推薦評核結果
+    function updateScoreDashboard(autoRecommend = false) {
+      const scoreValues = Object.values(state.scores);
+      const completedCount = scoreValues.length;
+      const totalScore = scoreValues.reduce((sum, val) => sum + val, 0);
+      const percentage = Math.round((totalScore / 50) * 100);
+
+      // 更新數字與導覽列
+      document.getElementById('totalScoreDisplay').textContent = totalScore;
+      document.getElementById('completedCountBadge').textContent = `已完成 ${completedCount} / 10 項`;
+      document.getElementById('navScoreBadge').textContent = `${totalScore} / 50`;
+      document.getElementById('navProgressText').textContent = `已完成 ${completedCount}/10 項`;
+      document.getElementById('scoreProgressBar').style.width = `${percentage}%`;
+
+      // 評估等級與推薦邏輯
+      const feedbackTitle = document.getElementById('scoreFeedbackTitle');
+      const feedbackDesc = document.getElementById('scoreFeedbackDesc');
+      const feedbackBox = document.getElementById('scoreFeedbackBox');
+
+      if (completedCount === 0) {
+        feedbackTitle.textContent = "尚未完成評分項目";
+        feedbackTitle.className = "text-base font-black text-slate-700";
+        feedbackDesc.textContent = "請在上方逐一為 10 項照護工作點選分數。";
+        feedbackBox.className = "bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3 border border-orange-200/80 max-w-md";
+        return;
+      }
+
+      // 依平均分換算 50 分制區間進行即時回饋
+      const avg = totalScore / completedCount;
+      let recommendedResult = "";
+
+      if (avg >= 4.5) {
+        recommendedResult = "非常優良";
+        feedbackTitle.textContent = "🌟 表現非常優良！值得高度嘉獎";
+        feedbackTitle.className = "text-base font-black text-emerald-700";
+        feedbackDesc.textContent = "照護主動穩定且確實，建議給予正向肯定或續聘獎勵。";
+        feedbackBox.className = "bg-emerald-50/95 rounded-2xl px-4 py-3 border-2 border-emerald-300 max-w-md";
+      } else if (avg >= 3.8) {
+        recommendedResult = "良好";
+        feedbackTitle.textContent = "👍 整體表現良好！持續保持";
+        feedbackTitle.className = "text-base font-black text-sky-700";
+        feedbackDesc.textContent = "大多數照護工作皆能確實執行，偶有細節提醒即可維持高水準。";
+        feedbackBox.className = "bg-sky-50/95 rounded-2xl px-4 py-3 border-2 border-sky-300 max-w-md";
+      } else if (avg >= 2.8) {
+        recommendedResult = "尚可";
+        feedbackTitle.textContent = "📋 表現尚可，仍需定期提醒與追蹤";
+        feedbackTitle.className = "text-base font-black text-amber-700";
+        feedbackDesc.textContent = "符合基本要求，但部分項目需加強落實並設定追蹤日期。";
+        feedbackBox.className = "bg-amber-50/95 rounded-2xl px-4 py-3 border-2 border-amber-300 max-w-md";
+      } else if (avg >= 1.8) {
+        recommendedResult = "需改善";
+        feedbackTitle.textContent = "⚠️ 需再改進，請明確指導並訂定改善期限";
+        feedbackTitle.className = "text-base font-black text-orange-700";
+        feedbackDesc.textContent = "建議請仲介翻譯逐條溝通，明確列出改善期限與複查標準。";
+        feedbackBox.className = "bg-orange-50/95 rounded-2xl px-4 py-3 border-2 border-orange-300 max-w-md";
+      } else {
+        recommendedResult = "無法接受";
+        feedbackTitle.textContent = "🚨 無法接受，恐影響照護安全與衛生";
+        feedbackTitle.className = "text-base font-black text-rose-700";
+        feedbackDesc.textContent = "未遵守基本照護底線，建議立即聯繫仲介介入處理並重新評估。";
+        feedbackBox.className = "bg-rose-50/95 rounded-2xl px-4 py-3 border-2 border-rose-300 max-w-md";
+      }
+
+      if (autoRecommend && completedCount === 10) {
+        selectOption('evalResult', recommendedResult, true);
+      }
+    }
+
+    // 單選按鈕群組控制 (評核結果、是否需仲介、重大風險、續聘建議)
+    function selectOption(group, value, silent = false) {
+      state[group] = value;
+
+      if (group === 'evalResult') {
+        const colorMap = {
+          "非常優良": "bg-emerald-500 text-white border-emerald-600 shadow-sm",
+          "良好": "bg-sky-500 text-white border-sky-600 shadow-sm",
+          "尚可": "bg-amber-400 text-slate-900 border-amber-500 shadow-sm",
+          "需改善": "bg-orange-500 text-white border-orange-600 shadow-sm",
+          "無法接受": "bg-rose-600 text-white border-rose-700 shadow-sm"
+        };
+        document.querySelectorAll('.eval-result-btn').forEach(btn => {
+          const isMatch = btn.dataset.result === value;
+          const icon = btn.querySelector('.check-icon');
+          btn.className = `eval-result-btn cursor-pointer py-2.5 px-3 rounded-xl border-2 font-bold text-sm flex items-center justify-center gap-1.5 transition ${
+            isMatch ? colorMap[value] : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+          }`;
+          icon.className = isMatch ? 'fa-solid fa-square-check check-icon' : 'fa-regular fa-square check-icon';
+        });
+      }
+
+      if (group === 'needAgency') {
+        document.querySelectorAll('.need-agency-btn').forEach(btn => {
+          const isMatch = btn.dataset.agency === value;
+          const icon = btn.querySelector('.check-icon');
+          btn.className = `need-agency-btn cursor-pointer py-2 px-3 rounded-xl border-2 font-bold text-sm flex items-center justify-center gap-1.5 transition ${
+            isMatch ? 'bg-pink-500 text-white border-pink-600 shadow-sm' : 'border-slate-200 bg-white text-slate-700 hover:border-pink-300'
+          }`;
+          icon.className = isMatch ? 'fa-solid fa-square-check check-icon' : 'fa-regular fa-square check-icon';
+        });
+      }
+
+      if (group === 'majorRisk') {
+        document.querySelectorAll('.major-risk-btn').forEach(btn => {
+          const isMatch = btn.dataset.risk === value;
+          const icon = btn.querySelector('.check-icon');
+          const activeStyle = value === '有'
+            ? 'bg-rose-600 text-white border-rose-700 shadow-sm'
+            : 'bg-emerald-500 text-white border-emerald-600 shadow-sm';
+          btn.className = `major-risk-btn cursor-pointer py-1.5 px-4 rounded-xl border-2 font-bold text-sm flex items-center gap-1.5 transition ${
+            isMatch ? activeStyle : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+          }`;
+          icon.className = isMatch ? 'fa-solid fa-square-check check-icon' : 'fa-regular fa-square check-icon';
+        });
+      }
+
+      if (group === 'renewalAdvice') {
+        const renewalColors = {
+          "建議續聘": "bg-emerald-500 text-white border-emerald-600 shadow-sm",
+          "觀察後再評估": "bg-amber-400 text-slate-900 border-amber-500 shadow-sm",
+          "不建議續聘": "bg-rose-600 text-white border-rose-700 shadow-sm"
+        };
+        document.querySelectorAll('.renewal-advice-btn').forEach(btn => {
+          const isMatch = btn.dataset.renewal === value;
+          const icon = btn.querySelector('.check-icon');
+          btn.className = `renewal-advice-btn cursor-pointer py-2.5 px-4 rounded-xl border-2 font-bold text-sm flex items-center justify-center gap-2 transition ${
+            isMatch ? renewalColors[value] : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+          }`;
+          icon.className = isMatch ? 'fa-solid fa-square-check check-icon' : 'fa-regular fa-square check-icon';
+        });
+      }
+    }
+
+    // ==================== 手寫簽名板功能 ====================
+    let currentSigRole = null;
+    let isDrawing = false;
+    let hasDrawn = false;
+    const canvas = document.getElementById('signatureCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function openSignatureModal(role) {
+      currentSigRole = role;
+      const roleLabels = {
+        caregiver: "受評人簽名（請看護工親手簽名）",
+        employer: "雇主／主要聯絡人簽名",
+        agency: "仲介／翻譯人員簽名"
+      };
+      document.getElementById('sigModalTitle').innerHTML = `<i class="fa-solid fa-signature text-orange-500"></i><span>${roleLabels[role]}</span>`;
+      document.getElementById('typedSigInput').value = "";
+
+      const modal = document.getElementById('signatureModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // 調整 Canvas 實際解析度符合顯示尺寸
+      requestAnimationFrame(() => {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * 2;
+        canvas.height = rect.height * 2;
+        ctx.scale(2, 2);
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#0F172A';
+        hasDrawn = false;
+      });
+    }
+
+    function closeSignatureModal() {
+      const modal = document.getElementById('signatureModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function clearCanvas() {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      hasDrawn = false;
+    }
+
+    function getCanvasCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+      isDrawing = true;
+      hasDrawn = true;
+      const { x, y } = getCanvasCoords(e);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (!isDrawing) return;
+      const { x, y } = getCanvasCoords(e);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDrawing = false;
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      isDrawing = true;
+      hasDrawn = true;
+      const { x, y } = getCanvasCoords(e);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!isDrawing) return;
+      const { x, y } = getCanvasCoords(e);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', () => {
+      isDrawing = false;
+    });
+
+    function applyTypedSignature() {
+      const text = document.getElementById('typedSigInput').value.trim();
+      if (!text) return;
+      clearCanvas();
+      const rect = canvas.getBoundingClientRect();
+      ctx.save();
+      ctx.font = 'bold 34px "Noto Sans TC", cursive, sans-serif';
+      ctx.fillStyle = '#0F172A';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, rect.width / 2, rect.height / 2);
+      ctx.restore();
+      hasDrawn = true;
+    }
+
+    function saveSignature() {
+      if (!currentSigRole) return;
+      if (!hasDrawn) {
+        // 若未書寫則視為清除該欄簽名
+        state.signatures[currentSigRole] = "";
+        renderSignaturePreview(currentSigRole);
+        closeSignatureModal();
+        return;
+      }
+      const dataUrl = canvas.toDataURL('image/png');
+      state.signatures[currentSigRole] = dataUrl;
+      renderSignaturePreview(currentSigRole);
+      closeSignatureModal();
+      showToast('已成功套用電子簽名！');
+    }
+
+    function renderSignaturePreview(role) {
+      const box = document.getElementById(`sigPreview_${role}`);
+      const dataUrl = state.signatures[role];
+      if (dataUrl) {
+        box.innerHTML = `<img src="${dataUrl}" alt="簽名" class="max-h-full max-w-full object-contain" />`;
+      } else {
+        box.innerHTML = `<span class="text-xs text-slate-400 font-medium group-hover:text-orange-500 transition">點擊開啟手寫簽名板</span>`;
+      }
+    }
+
+    // ==================== 匯出完整 HTML 檔案 (保留所有已填寫資料) ====================
+    function downloadFilledHTML() {
+      // 同步所有 input 與 textarea 的當前值至 DOM attribute，確保匯出的 HTML 完整保留填寫內容
+      document.querySelectorAll('input').forEach(inp => {
+        inp.setAttribute('value', inp.value);
+      });
+      document.querySelectorAll('textarea').forEach(ta => {
+        ta.textContent = ta.value;
+      });
+
+      // 將當前狀態寫入 script 標籤供下次開啟時還原互動
+      const stateScriptId = 'saved-app-state';
+      let stateScript = document.getElementById(stateScriptId);
+      if (!stateScript) {
+        stateScript = document.createElement('script');
+        stateScript.id = stateScriptId;
+        stateScript.type = 'application/json';
+        document.body.appendChild(stateScript);
+      }
+      stateScript.textContent = JSON.stringify(state);
+
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const caregiverName = document.getElementById('field_caregiverName').value.trim() || '外籍看護工';
+      const evalDate = document.getElementById('field_evalDate').value || new Date().toISOString().slice(0, 10);
+      const filename = `工作能力評核表_${caregiverName}_${evalDate}.html`;
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`已下載：${filename}`);
+    }
+
+    // ==================== 自訂彈窗與重設邏輯 ====================
+    function openConfirmModal(type) {
+      const dialog = document.getElementById('customDialog');
+      const title = document.getElementById('dialogTitle');
+      const msg = document.getElementById('dialogMessage');
+      const actions = document.getElementById('dialogActions');
+
+      if (type === 'reset') {
+        title.textContent = '確定要重設整份評核表嗎？';
+        msg.textContent = '這將會清除所有已勾選的分數、評語與手寫簽名，並恢復為初始預設狀態。';
+        actions.innerHTML = `
+          <button type="button" onclick="closeCustomDialog()" class="cursor-pointer px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:bg-slate-50">
+            取消
+          </button>
+          <button type="button" onclick="executeReset()" class="cursor-pointer px-4 py-2 rounded-xl bg-rose-500 text-white text-sm font-bold hover:bg-rose-600 shadow-sm">
+            確定重設
+          </button>
+        `;
+      }
+
+      dialog.classList.remove('hidden');
+      dialog.classList.add('flex');
+    }
+
+    function closeCustomDialog() {
+      const dialog = document.getElementById('customDialog');
+      dialog.classList.add('hidden');
+      dialog.classList.remove('flex');
+    }
+
+    function executeReset() {
+      state.scores = {};
+      state.notes = {};
+      state.evalResult = "";
+      state.needAgency = "";
+      state.majorRisk = "";
+      state.renewalAdvice = "";
+      state.signatures = { caregiver: "", employer: "", agency: "" };
+
+      document.getElementById('field_caregiverName').value = "伊塔(E1393526)";
+      document.getElementById('field_nationality').value = "印尼";
+      document.getElementById('field_evalPeriodStart').value = "112年8月";
+      document.getElementById('field_evalPeriodEnd').value = "115年7月";
+      document.getElementById('field_careRecipient').value = "劉家奶奶";
+      document.getElementById('field_mainContact').value = "";
+      document.getElementById('field_evaluator').value = "";
+      document.getElementById('field_agencyTranslator').value = "";
+      document.getElementById('field_nextFollowUpDate').value = "";
+      document.getElementById('field_majorRiskDetail').value = "";
+      document.getElementById('field_rewardSuggestion').value = "";
+      document.getElementById('field_improvementDeadline').value = "";
+      document.getElementById('field_employerComment').value = "";
+
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('field_evalDate').value = today;
+      document.getElementById('field_signDate').value = today;
+
+      document.querySelectorAll('.eval-result-btn, .need-agency-btn, .major-risk-btn, .renewal-advice-btn').forEach(btn => {
+        const icon = btn.querySelector('.check-icon');
+        if (icon) icon.className = 'fa-regular fa-square check-icon';
+        btn.classList.remove(
+          'bg-emerald-500', 'bg-sky-500', 'bg-amber-400', 'bg-orange-500', 'bg-rose-600', 'bg-pink-500',
+          'text-white', 'text-slate-900', 'border-emerald-600', 'border-sky-600', 'border-amber-500',
+          'border-orange-600', 'border-rose-700', 'border-pink-600', 'shadow-sm'
+        );
+        btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+      });
+
+      ['caregiver', 'employer', 'agency'].forEach(r => renderSignaturePreview(r));
+      renderChecklist();
+      updateScoreDashboard(false);
+      closeCustomDialog();
+      showToast('已重設整份評核表！');
+    }
+
+    // HTML 字串跳脫輔助函式
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // 底部 Toast 輕提示輔助函式
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // 頁面載入初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      // 載入已儲存的 Google Apps Script Web App URL
+      const savedGasUrl = localStorage.getItem('caregiver_eval_gas_url');
+      const gasInput = document.getElementById('field_gasWebAppUrl');
+      if (savedGasUrl && gasInput && !gasInput.value) {
+        gasInput.value = savedGasUrl;
+      }
+
+      // 若為下載後重新開啟的 HTML，嘗試還原已儲存狀態
+      const savedScript = document.getElementById('saved-app-state');
+      if (savedScript && savedScript.textContent.trim()) {
+        try {
+          const parsed = JSON.parse(savedScript.textContent);
+          Object.assign(state, parsed);
+          if (state.evalResult) selectOption('evalResult', state.evalResult, true);
+          if (state.needAgency) selectOption('needAgency', state.needAgency, true);
+          if (state.majorRisk) selectOption('majorRisk', state.majorRisk, true);
+          if (state.renewalAdvice) selectOption('renewalAdvice', state.renewalAdvice, true);
+          ['caregiver', 'employer', 'agency'].forEach(r => renderSignaturePreview(r));
+        } catch (e) {
+          console.error('State restore error:', e);
+        }
+      } else {
+        // 預設填入今日日期
+        const today = new Date().toISOString().slice(0, 10);
+        const evalDateInput = document.getElementById('field_evalDate');
+        const signDateInput = document.getElementById('field_signDate');
+        if (!evalDateInput.value) evalDateInput.value = today;
+        if (!signDateInput.value) signDateInput.value = today;
+      }
+
+      renderChecklist();
+      updateScoreDashboard(false);
+    });
+
+    // ==================== Google Sheets 試算表串接功能 ====================
+    function scrollToSubmitSection() {
+      const sec = document.getElementById('googleSheetsSection');
+      if (sec) {
+        sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function toggleGasConfig() {
+      const panel = document.getElementById('gasConfigPanel');
+      panel.classList.toggle('hidden');
+    }
+
+    function saveGasUrlToStorage(val) {
+      const trimmed = val.trim();
+      if (trimmed) {
+        localStorage.setItem('caregiver_eval_gas_url', trimmed);
+      } else {
+        localStorage.removeItem('caregiver_eval_gas_url');
+      }
+    }
+
+    function testGasUrlSaved() {
+      const val = document.getElementById('field_gasWebAppUrl').value.trim();
+      if (!val) {
+        showToast('請先貼上 Google Apps Script 部署網址！');
+        return;
+      }
+      saveGasUrlToStorage(val);
+      showToast('已儲存 Google Apps Script 網址！');
+    }
+
+    function showSubmitBanner(type, title, detailHtml) {
+      const banner = document.getElementById('submitStatusBanner');
+      banner.classList.remove('hidden');
+
+      if (type === 'loading') {
+        banner.className = 'rounded-2xl p-4 mb-5 border-2 border-sky-300 bg-sky-50 text-sky-900 flex items-center gap-3';
+        banner.innerHTML = `
+          <i class="fa-solid fa-spinner fa-spin text-xl text-sky-600 shrink-0"></i>
+          <div>
+            <div class="font-black text-sm sm:text-base">${title}</div>
+            <div class="text-xs text-sky-700 mt-0.5">${detailHtml}</div>
+          </div>
+        `;
+      } else if (type === 'success') {
+        banner.className = 'rounded-2xl p-4 mb-5 border-2 border-emerald-400 bg-emerald-50 text-emerald-950 flex items-start gap-3 animate-pop';
+        banner.innerHTML = `
+          <i class="fa-solid fa-circle-check text-2xl text-emerald-600 shrink-0 mt-0.5"></i>
+          <div class="flex-1">
+            <div class="font-black text-sm sm:text-base text-emerald-800">${title}</div>
+            <div class="text-xs sm:text-sm text-emerald-900 mt-1 leading-relaxed">${detailHtml}</div>
+          </div>
+        `;
+      } else {
+        banner.className = 'rounded-2xl p-4 mb-5 border-2 border-rose-300 bg-rose-50 text-rose-950 flex items-start gap-3 animate-pop';
+        banner.innerHTML = `
+          <i class="fa-solid fa-triangle-exclamation text-2xl text-rose-600 shrink-0 mt-0.5"></i>
+          <div class="flex-1">
+            <div class="font-black text-sm sm:text-base text-rose-800">${title}</div>
+            <div class="text-xs sm:text-sm text-rose-900 mt-1 leading-relaxed">${detailHtml}</div>
+          </div>
+        `;
+      }
+    }
+
+    // 收集完整 41 項業務資料欄位並送出至 Google Apps Script
+    async function submitToGoogleSheets() {
+      const gasUrl = document.getElementById('field_gasWebAppUrl').value.trim();
+
+      if (!gasUrl || !gasUrl.startsWith('https://script.google.com/')) {
+        const panel = document.getElementById('gasConfigPanel');
+        panel.classList.remove('hidden');
+        document.getElementById('field_gasWebAppUrl').focus();
+        showSubmitBanner(
+          'error',
+          '尚未設定有效的 Google Apps Script 部署網址',
+          '請先在上方輸入框貼上您的 Apps Script 網頁應用程式網址（開頭為 <code>https://script.google.com/macros/s/.../exec</code>），再點擊送出按鈕。'
+        );
+        return;
+      }
+
+      saveGasUrlToStorage(gasUrl);
+
+      const scoreValues = Object.values(state.scores);
+      const completedCount = scoreValues.length;
+      const totalScore = scoreValues.reduce((sum, val) => sum + val, 0);
+
+      // 組裝完整傳送資料物件 (對應試算表 42 欄表頭，第 1 欄填寫時間由 Apps Script 自動產生)
+      const payload = {
+        sheetName: "外籍看護工年度工作能力評核表",
+        caregiverName: document.getElementById('field_caregiverName').value.trim(),
+        nationality: document.getElementById('field_nationality').value.trim(),
+        evalPeriodStart: document.getElementById('field_evalPeriodStart').value.trim(),
+        evalPeriodEnd: document.getElementById('field_evalPeriodEnd').value.trim(),
+        evalDate: document.getElementById('field_evalDate').value.trim(),
+        careRecipient: document.getElementById('field_careRecipient').value.trim(),
+        mainContact: document.getElementById('field_mainContact').value.trim(),
+        evaluator: document.getElementById('field_evaluator').value.trim(),
+        agencyTranslator: document.getElementById('field_agencyTranslator').value.trim(),
+
+        // 10 大項目分數與備註
+        score1: state.scores[1] || "",
+        note1: (state.notes[1] || "").trim(),
+        score2: state.scores[2] || "",
+        note2: (state.notes[2] || "").trim(),
+        score3: state.scores[3] || "",
+        note3: (state.notes[3] || "").trim(),
+        score4: state.scores[4] || "",
+        note4: (state.notes[4] || "").trim(),
+        score5: state.scores[5] || "",
+        note5: (state.notes[5] || "").trim(),
+        score6: state.scores[6] || "",
+        note6: (state.notes[6] || "").trim(),
+        score7: state.scores[7] || "",
+        note7: (state.notes[7] || "").trim(),
+        score8: state.scores[8] || "",
+        note8: (state.notes[8] || "").trim(),
+        score9: state.scores[9] || "",
+        note9: (state.notes[9] || "").trim(),
+        score10: state.scores[10] || "",
+        note10: (state.notes[10] || "").trim(),
+
+        // 總分與評核結果
+        totalScore: totalScore,
+        completedCount: `${completedCount}/10`,
+        evalResult: state.evalResult || "",
+        nextFollowUpDate: document.getElementById('field_nextFollowUpDate').value.trim(),
+        needAgency: state.needAgency || "",
+        majorRisk: state.majorRisk || "",
+        majorRiskDetail: document.getElementById('field_majorRiskDetail').value.trim(),
+        renewalAdvice: state.renewalAdvice || "",
+        rewardSuggestion: document.getElementById('field_rewardSuggestion').value.trim(),
+        improvementDeadline: document.getElementById('field_improvementDeadline').value.trim(),
+
+        // 評語與簽名確認
+        employerComment: document.getElementById('field_employerComment').value.trim(),
+        caregiverSigned: state.signatures.caregiver ? "已親手簽名" : "未簽名",
+        employerSigned: state.signatures.employer ? "已簽名" : "未簽名",
+        agencySigned: state.signatures.agency ? "已簽名" : "未簽名",
+        signDate: document.getElementById('field_signDate').value.trim()
+      };
+
+      const btn = document.getElementById('submitToSheetsBtn');
+      const btnIcon = document.getElementById('submitBtnIcon');
+      const btnText = document.getElementById('submitBtnText');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-75', 'cursor-not-allowed');
+      btnIcon.className = 'fa-solid fa-spinner fa-spin';
+      btnText.textContent = '資料傳送至 Google Sheets 中...';
+
+      showSubmitBanner('loading', '正在將評核資料寫入 Google 試算表...', '請稍候數秒，系統正在建立表頭並儲存所有評核欄位。');
+
+      try {
+        // 使用 text/plain 發送 JSON 字串，可避免瀏覽器觸發 CORS OPTIONS 預檢請求並完整取得 GAS 回傳結果
+        const response = await fetch(gasUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const resultText = await response.text();
+        let resultJson = null;
+        try {
+          resultJson = JSON.parse(resultText);
+        } catch (_) {
+          // 若 GAS 回傳純文字亦視為成功處理
+        }
+
+        if (resultJson && resultJson.status === 'error') {
+          throw new Error(resultJson.message || 'Apps Script 執行發生錯誤');
+        }
+
+        const rowInfo = resultJson && resultJson.row ? `（寫入於第 <strong>${resultJson.row}</strong> 列）` : '';
+        showSubmitBanner(
+          'success',
+          `🎉 評核資料已成功匯入 Google Sheets！${rowInfo}`,
+          `受評人「<strong>${escapeHtml(payload.caregiverName || '未填寫')}</strong>」的評核紀錄（總分 <strong>${totalScore} / 50 分</strong>）已寫入「<strong>外籍看護工年度工作能力評核表</strong>」分頁。<br/>
+          <a href="https://docs.google.com/spreadsheets/d/1NJhHN255w8Pz0Z1QhQHCePLFWPtIrXaq2n4YRJ2_eI4/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1.5 font-black text-emerald-700 underline hover:text-emerald-900">
+            <i class="fa-solid fa-table"></i> 立即前往查看 Google 試算表內容 →
+          </a>`
+        );
+        showToast('資料已成功匯入 Google 試算表！');
+      } catch (err) {
+        console.error('Submit to Google Sheets failed:', err);
+        showSubmitBanner(
+          'error',
+          '資料送出失敗，請檢查 Apps Script 部署設定',
+          `錯誤訊息：${escapeHtml(err.message)}<br/>請確認：(1) 網址是否為最新的 <code>/exec</code> 部署網址；(2) 部署權限「誰可以存取」是否設為「<strong>所有人</strong>」。`
+        );
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-75', 'cursor-not-allowed');
+        btnIcon.className = 'fa-solid fa-paper-plane';
+        btnText.textContent = '🚀 送出評核資料至 Google Sheets';
+      }
+    }
+  </script>
+</body>
+</html>
